@@ -33,19 +33,19 @@ jobs:
           experimental: true
 
       - id: mise
-        uses: maya0513/renovate-config/.github/actions/mise-pnpm@04fc6675a367b395b9eb3e087fcf64632b19eea0 # main
+        uses: maya0513/renovate-config/.github/actions/mise-pnpm@f13cd490ebf0f4d29c84fd539d8119390c76de3e # main
         with:
           verify-only: "true"
           lock-groups: >-
             [{"lockfile":"mise.lock","tools":["node","pnpm"],"platforms":["linux-x64","linux-arm64","macos-arm64","windows-x64"],"verify":"regenerate"}]
 
       - id: viteplus
-        uses: maya0513/renovate-config/.github/actions/pnpm-viteplus@04fc6675a367b395b9eb3e087fcf64632b19eea0 # main
+        uses: maya0513/renovate-config/.github/actions/pnpm-viteplus@f13cd490ebf0f4d29c84fd539d8119390c76de3e # main
         with:
           preparation-state: ${{ steps.mise.outputs.state }}
 
       - id: outputs
-        uses: maya0513/renovate-config/.github/actions/pnpm-outputs@04fc6675a367b395b9eb3e087fcf64632b19eea0 # main
+        uses: maya0513/renovate-config/.github/actions/pnpm-outputs@f13cd490ebf0f4d29c84fd539d8119390c76de3e # main
         with:
           mise-state: ${{ steps.mise.outputs.state }}
           viteplus-state: ${{ steps.viteplus.outputs.state }}

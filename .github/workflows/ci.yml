@@ -67,8 +67,8 @@ jobs:
           cache: false
           experimental: true
 
-      - name: Install locked tools
-        run: mise install --locked
+      - name: Install tools
+        run: mise install
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

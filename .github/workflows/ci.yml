@@ -36,12 +36,12 @@ jobs:
         run: mise install
 
       - id: viteplus
-        uses: maya0513/renovate-config/.github/actions/pnpm-viteplus@f13cd490ebf0f4d29c84fd539d8119390c76de3e # main
+        uses: maya0513/renovate-config/.github/actions/pnpm-viteplus@23a903baa637345c469d98f8ac56ba7a04874c39 # main
         with:
           verify-only: "true"
 
       - id: outputs
-        uses: maya0513/renovate-config/.github/actions/pnpm-outputs@f13cd490ebf0f4d29c84fd539d8119390c76de3e # main
+        uses: maya0513/renovate-config/.github/actions/pnpm-outputs@23a903baa637345c469d98f8ac56ba7a04874c39 # main
         with:
           viteplus-state: ${{ steps.viteplus.outputs.state }}
 

@@ -31,22 +31,17 @@ jobs:
           cache: false
           experimental: true
 
-      - id: mise
-        uses: maya0513/renovate-config/.github/actions/mise-pnpm@f13cd490ebf0f4d29c84fd539d8119390c76de3e # main
-        with:
-          verify-only: "false"
-          lock-groups: >-
-            [{"lockfile":"mise.lock","tools":["node","pnpm"],"platforms":["linux-x64","linux-arm64","macos-arm64","windows-x64"],"verify":"regenerate"}]
+      - name: Install tools
+        run: mise install
 
       - id: viteplus
         uses: maya0513/renovate-config/.github/actions/pnpm-viteplus@f13cd490ebf0f4d29c84fd539d8119390c76de3e # main
         with:
-          preparation-state: ${{ steps.mise.outputs.state }}
+          verify-only: "false"
 
       - id: outputs
         uses: maya0513/renovate-config/.github/actions/pnpm-outputs@f13cd490ebf0f4d29c84fd539d8119390c76de3e # main
         with:
-          mise-state: ${{ steps.mise.outputs.state }}
           viteplus-state: ${{ steps.viteplus.outputs.state }}
 
     outputs:
@@ -61,7 +56,7 @@ jobs:
       base: ${{ needs.prepare.outputs.base }}
       changed: ${{ needs.prepare.outputs.changed }}
       artifact-id: ${{ needs.prepare.outputs.artifact-id }}
-      mise: true
+      mise: false
       viteplus: true
       app-client-id: ${{ vars.DEPENDENCY_ARTIFACTS_APP_CLIENT_ID }}
     secrets:

@@ -1,1 +1,1 @@
-{"$schema":"https://docs.renovatebot.com/renovate-schema.json","extends":["local>maya0513/renovate-config","local>maya0513/renovate-config//presets/mise-pnpm","local>maya0513/renovate-config//presets/viteplus"]}
+{"$schema":"https://docs.renovatebot.com/renovate-schema.json","extends":["local>maya0513/renovate-config","local>maya0513/renovate-config//presets/mise-pnpm","local>maya0513/renovate-config//presets/viteplus"],"lockFileMaintenance":{"schedule":["* * * * *"]},"schedule":["* * * * *"]}

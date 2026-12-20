@@ -4,9 +4,9 @@ allowBuilds:
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
   vitest: 5.1.2
-  # Temporary: astro 7.4.7 (compiler-rs 0.5.2) pairs @emnapi/runtime 2.0.0-beta.2
+  # Temporary: the astro check toolchain pairs @emnapi/runtime 2.0.0-beta.3
   # with @emnapi/core 1.11.3 via @napi-rs/wasm-runtime, which breaks astro check.
-  # Remove once astro returns to the 7.4.12 generation.
+  # Still needed at astro 7.5.1; remove once the pairing is fixed upstream.
   '@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime': 1.11.3
 minimumReleaseAge: 10080
 minimumReleaseAgeStrict: true
